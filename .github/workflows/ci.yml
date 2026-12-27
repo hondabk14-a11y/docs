@@ -31,3 +31,8 @@ jobs:
         run: |
           export PYTHONPATH=src
           python src/deepcore/deepcore_systems_enterprise.py
+
+      - name: Validate API reference
+        run: |
+          pip install -r tests/requirements-api-reference.txt
+          python -m pytest -q tests/test_api_reference.py

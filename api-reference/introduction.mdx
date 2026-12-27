@@ -1,33 +1,37 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: 'DeepCore API'
+description: 'Implemented development API operations and current limitations'
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+This reference describes `src/deepcore/api/main.py`, replacing the Plant Store starter example.
+The specification's `0.1.0` version matches the FastAPI application's default version.
 
-## Welcome
+The development base URL is `http://localhost:8000`. No public BKILLINGS API deployment is established by this documentation.
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
+## Implemented operations
 
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+| Method | Path | Behavior |
+| --- | --- | --- |
+| GET | `/health` | Fixed process status, without dependency checks |
+| POST | `/events` | Store an event in SQLite and append it to the process-local ledger |
+| GET | `/state` | Reconstruct state from the process-local ledger |
+| GET | `/state/hash` | Return the current state hash |
+| POST | `/replay` | Return the same process-local reconstruction as `/state` |
 
-## Authentication
+## Authentication and execution
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+The application currently enforces no authentication. The previous bearer-token claim belonged to the starter sample. Keep this development API isolated until authentication and operational controls are implemented and verified.
 
-```json
-"security": [
-  {
-    "bearerAuth": []
-  }
-]
-```
+The API playground sends real requests to the configured server. Submitting events changes local state. The localhost URL refers to the machine making the request; it is not a deployed service address.
+
+## Event contract and persistence
+
+The specification describes the intended `Event` fields. The handler accepts a generic JSON dictionary, so it does not enforce field types, required event fields, or timestamp syntax at the HTTP boundary. Malformed events may cause server errors. Extra keys such as `source` are not accepted by the `Event` constructor.
+
+SQLite storage occurs before event construction and in-memory append. These operations are not atomic. Duplicate IDs replace database rows while still appending entries in memory. Do not assume idempotency, transactional admission, or durable recovery from an accepted response.
+
+State reconstruction uses the current process's ledger. Neither `/state` nor `/replay` reloads persisted SQLite events after restart, and separate workers do not share their in-memory ledgers.
+
+## Unsupported operations
+
+No delete, outgoing webhook, purchase, registration, or lead-submission operation is implemented here. No OpenAI Ads conversion tracking has been added: confirmed customer conversion boundaries are still needed.

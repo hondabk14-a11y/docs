@@ -57,12 +57,13 @@
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "DeepCore endpoints",
             "pages": [
+              "api-reference/endpoint/health",
               "api-reference/endpoint/get",
               "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api-reference/endpoint/state-hash",
+              "api-reference/endpoint/replay"
             ]
           }
         ]
@@ -102,15 +103,15 @@
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
